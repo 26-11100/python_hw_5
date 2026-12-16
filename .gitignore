@@ -1,0 +1,7 @@
+﻿__pycache__/
+*.pyc
+openclip.npz
+data.csv
+demo_data/images/
+__MACOSX/
+.idea/
