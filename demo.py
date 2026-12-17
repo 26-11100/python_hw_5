@@ -6,7 +6,8 @@ import sys
 import time
 from pathlib import Path
 
-SRC = Path(r"D:\(临时)Python\Python_Final_Project\Python_Final_Project")
+HERE = Path(__file__).resolve().parent
+SRC = HERE if (HERE / "clip.py").exists() else Path(r"D:\(临时)Python\Python_Final_Project\Python_Final_Project")
 sys.path.insert(0, str(SRC))
 
 from clip import CLIP

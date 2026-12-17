@@ -43,6 +43,18 @@
 - `similarity` 返回 `images @ texts.T` 的 `[N,M]` 余弦矩阵。
 - `contrastive_loss` 用 `exp(logit_scale)` 缩放，对 `logits` 与它的转置各做一次「减行最大值 → exp 求和 → log(sum) − 对角线」，最后取两个方向的平均。
 
+## 演示
+
+`demo.py` 复用本仓库的实现（不修改任何源码），可直接运行：
+
+```bash
+python demo.py                    # 生成 demo.html：10 个用例，Top-3 候选图
+python demo.py --interactive      # 实时查询：输入一句话，返回 Top-3 图片
+python demo.py --limit 5          # 只用前 5 张图，启动更快
+```
+
+10 张候选图、10 个查询（5 个文本→图像、5 个图像→文本），实测 10/10 命中，余弦得分 0.74–0.81。
+
 ## 结果
 
 `python test.py --check` 的实测输出：
